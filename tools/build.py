@@ -60,9 +60,18 @@ def parse(issue):
         out.append(dict(title=title, authors=authors, doi=doi, pdf=url))
     return out
 
+# Articles added after the original site was scraped (appended to the end of their issue)
+EXTRA = {
+    'jtim-vol-1-issue-1': [dict(
+        title='UTILIZATION OF INFORMATION AND COMMUNICATION TECHNOLOGY (ICT) AND ADMINISTRATIVE EFFECTIVENESS IN TERTIARY INSTITUTIONS.',
+        authors='Nyong, Peace Asukwo; Andeshi, Agatha Unung; Ogbuji, Marcus Ogbuji (Ph.D)',
+        doi=None,
+        pdf='jtim-vol-1-issue-1-13-utilization-of-information-and-communication-technology-ict.pdf')],
+}
+
 # ------------------------------------------------------------------ data
 for iss in ISSUES:
-    iss['articles'] = parse(iss)
+    iss['articles'] = parse(iss) + EXTRA.get(iss['slug'], [])
     for n, a in enumerate(iss['articles'], 1):
         old = os.path.basename(a['pdf'])
         new = f"{iss['slug']}-{n:02d}-{slugify(a['title'])}.pdf"
